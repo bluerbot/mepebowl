@@ -1,4 +1,4 @@
-# Hydration 001 — Office Monitor Encounter Provisioning
+# Hydration 003 — Office Monitor Encounter Provisioning
 
 **Local date:** 2026-11-26 (acceptance evidence 2026-11-27 UTC)  
 **Envelope:** work2/envelopes/office-monitor  

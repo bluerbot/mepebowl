@@ -1,4 +1,4 @@
-# Hydration 001 — Office reconciliation and Work provenance
+# Hydration 004 — Office reconciliation and Work provenance
 
 **Date:** 2026-11-26 (local conversation date)
 **Envelope:** work2/envelopes/office-reconciliation
@@ -43,7 +43,7 @@ User submitted all eight hosted traversal checks as PASS:
 - Select PLAY NOW, visit Markers, proceed through BOWL NOW and bowl.
 - Return to FrontDoor, enter directly through Lane 22 sign and bowl.
 
-This is participant-reported browser evidence, not automated browser instrumentation. It closes the previously outstanding hosted Office BACK and bowling preservation checks from hydrations/20261126__office2envelope__002.md and hydrations/20261126__office_monitor__001.md.
+This is participant-reported browser evidence, not automated browser instrumentation. It closes the previously outstanding hosted Office BACK and bowling preservation checks from hydrations/20261126__office2envelope__002.md and hydrations/20261126__office_monitor__003.md.
 
 ## Resolution and boundaries
 
