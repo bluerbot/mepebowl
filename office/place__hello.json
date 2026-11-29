@@ -1,0 +1,31 @@
+{
+  "id": "world.office.hello",
+  "name": "Office Hello",
+  "description": "Situated welcome Place within the Office, independent of its Encounters.",
+  "context": {
+    "realm": "Lane22 Bowling Alley Ecology",
+    "manifestation": {
+      "source": "office/index.html",
+      "note": "Shared manifestation; distinct spatial extent not established."
+    }
+  },
+  "relationships": [
+    {
+      "type": "within",
+      "target": "world.office",
+      "status": "declared"
+    },
+    {
+      "type": "associatedWith",
+      "target": "world.office.entrance",
+      "status": "declared"
+    }
+  ],
+  "establishState": {
+    "description": "Establish observable state without changing the Place.",
+    "observations": [
+      "Observe welcome Prop and available interactions",
+      "Distinguish current greeting from Place identity"
+    ]
+  }
+}

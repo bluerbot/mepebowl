@@ -1,0 +1,25 @@
+{
+  "id": "world.approach",
+  "name": "Lane22 Approach",
+  "description": "Place where personal bowling positions can be established.",
+  "context": {
+    "realm": "Lane22 Bowling Alley Ecology",
+    "manifestation": {
+      "source": "r15/markers/index.html"
+    }
+  },
+  "relationships": [
+    {
+      "type": "traversesTo",
+      "target": "world.lane22",
+      "status": "observed"
+    }
+  ],
+  "establishState": {
+    "description": "Establish observable state without changing the Place.",
+    "observations": [
+      "Observe available markers and current selection",
+      "Observe BOWL NOW affordance"
+    ]
+  }
+}

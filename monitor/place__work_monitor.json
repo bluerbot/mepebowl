@@ -1,0 +1,32 @@
+{
+  "id": "builder.monitor.work",
+  "name": "Work Monitor",
+  "description": "Authenticated observatory of Work access-log activity.",
+  "context": {
+    "realm": "Lane22 Bowling Alley Builder Ecology",
+    "manifestation": {
+      "source": "monitor/server.js",
+      "service": "mepe-monitor-work.service"
+    }
+  },
+  "relationships": [
+    {
+      "type": "portalTo",
+      "target": "world.office.monitor",
+      "status": "declared"
+    },
+    {
+      "type": "traversesTo",
+      "target": "world.office.entrance",
+      "status": "observed",
+      "description": "Office return link"
+    }
+  ],
+  "establishState": {
+    "description": "Establish observable state without changing the Place.",
+    "observations": [
+      "Observe service state and authenticated health",
+      "Observe dashboard and return affordance; do not equate hits with visitors"
+    ]
+  }
+}

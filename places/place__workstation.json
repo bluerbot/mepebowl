@@ -1,0 +1,24 @@
+{
+  "id": "builder.maclocal",
+  "name": "Operator Workstation",
+  "description": "Hard World operator workstation Place.",
+  "context": {
+    "realm": "Lane22 Bowling Alley Builder Ecology",
+    "manifestation": {
+      "host": "maclocal"
+    }
+  },
+  "relationships": [
+    {
+      "type": "contains",
+      "target": "builder.maclocal.work2",
+      "status": "declared"
+    }
+  ],
+  "establishState": {
+    "description": "Establish observable state without changing the Place.",
+    "observations": [
+      "Establish host identity and available local workspaces"
+    ]
+  }
+}

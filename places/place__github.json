@@ -1,0 +1,24 @@
+{
+  "id": "builder.github",
+  "name": "GitHub Mepebowl Repository",
+  "description": "Repository Place maintaining published projections.",
+  "context": {
+    "realm": "Lane22 Bowling Alley Builder Ecology",
+    "manifestation": {
+      "repository": "bluerbot/mepebowl"
+    }
+  },
+  "relationships": [
+    {
+      "type": "contains",
+      "target": "builder.github.dev2",
+      "status": "declared"
+    }
+  ],
+  "establishState": {
+    "description": "Establish observable state without changing the Place.",
+    "observations": [
+      "Establish repository identity and available refs"
+    ]
+  }
+}

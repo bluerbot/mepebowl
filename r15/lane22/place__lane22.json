@@ -1,0 +1,26 @@
+{
+  "id": "world.lane22",
+  "name": "Lane22 Bowling Lane",
+  "description": "Bowling Place associated with Mepe; separate Mepe lane identity not yet established.",
+  "context": {
+    "realm": "Lane22 Bowling Alley Ecology",
+    "manifestation": {
+      "source": "r15/lane22/index.html",
+      "embedded": "game/html/init.html?encounter=lane22"
+    }
+  },
+  "relationships": [
+    {
+      "type": "associatedWith",
+      "target": "world.approach",
+      "status": "declared"
+    }
+  ],
+  "establishState": {
+    "description": "Establish observable state without changing the Place.",
+    "observations": [
+      "Observe lane arrival, marker availability and game state",
+      "Distinguish lane identity from current bowling Encounter"
+    ]
+  }
+}

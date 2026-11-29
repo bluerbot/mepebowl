@@ -1,0 +1,25 @@
+{
+  "id": "builder.github.dev2",
+  "name": "GitHub dev2",
+  "description": "Current development anchor branch Place.",
+  "context": {
+    "realm": "Lane22 Bowling Alley Builder Ecology",
+    "manifestation": {
+      "repository": "bluerbot/mepebowl",
+      "ref": "dev2"
+    }
+  },
+  "relationships": [
+    {
+      "type": "within",
+      "target": "builder.github",
+      "status": "declared"
+    }
+  ],
+  "establishState": {
+    "description": "Establish observable state without changing the Place.",
+    "observations": [
+      "Establish published branch HEAD and ancestry"
+    ]
+  }
+}
