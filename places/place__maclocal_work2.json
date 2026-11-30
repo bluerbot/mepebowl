@@ -1,0 +1,31 @@
+{
+  "id": "builder.maclocal.work2",
+  "name": "Maclocal Work2",
+  "description": "Local development proxy Place.",
+  "context": {
+    "realm": "Lane22 Bowling Alley Builder Ecology",
+    "manifestation": {
+      "note": "Current reconciled projection is dev2; branch may change during Encounters."
+    }
+  },
+  "relationships": [
+    {
+      "type": "within",
+      "target": "builder.maclocal",
+      "status": "declared"
+    },
+    {
+      "type": "proxyOf",
+      "target": "builder.github.dev2",
+      "status": "declared",
+      "description": "Current basin anchor, not a permanent branch identity"
+    }
+  ],
+  "establishState": {
+    "description": "Establish observable state without changing the Place.",
+    "observations": [
+      "Observe pwd, branch, HEAD and git status",
+      "Compare local projection with published anchor; no automatic reconciliation"
+    ]
+  }
+}

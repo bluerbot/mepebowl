@@ -1,0 +1,37 @@
+{
+  "id": "builder.worldsphere0.work",
+  "name": "worldsphere0 Work",
+  "description": "Hosted development proxy Place.",
+  "context": {
+    "realm": "Lane22 Bowling Alley Builder Ecology",
+    "manifestation": {
+      "directory": "/var/www/worldsphere/work"
+    }
+  },
+  "relationships": [
+    {
+      "type": "within",
+      "target": "builder.worldsphere0",
+      "status": "declared"
+    },
+    {
+      "type": "proxyOf",
+      "target": "builder.github.dev2",
+      "status": "declared",
+      "description": "Current basin anchor"
+    },
+    {
+      "type": "associatedWith",
+      "target": "builder.monitor.work",
+      "status": "declared"
+    }
+  ],
+  "establishState": {
+    "description": "Establish observable state without changing the Place.",
+    "observations": [
+      "Observe pwd, branch, HEAD and git status",
+      "Compare with published anchor",
+      "Observe Work service health without restarting"
+    ]
+  }
+}

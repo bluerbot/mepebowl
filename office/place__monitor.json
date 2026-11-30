@@ -1,0 +1,32 @@
+{
+  "id": "world.office.monitor",
+  "name": "Office Monitor Kiosk",
+  "description": "Candidate kiosk Place manifesting Builder Realm observations within the Office.",
+  "context": {
+    "realm": "Lane22 Bowling Alley Ecology",
+    "manifestation": {
+      "source": "office/index.html",
+      "note": "Current MONITOR link affords access; physical kiosk manifestation proposed."
+    }
+  },
+  "relationships": [
+    {
+      "type": "within",
+      "target": "world.office",
+      "status": "proposed"
+    },
+    {
+      "type": "portalTo",
+      "target": "builder.monitor.work",
+      "status": "declared",
+      "description": "Existing authenticated monitor traversal; kiosk manifestation proposed"
+    }
+  ],
+  "establishState": {
+    "description": "Establish observable state without changing the Place.",
+    "observations": [
+      "Observe Monitor access affordance",
+      "Distinguish actual readings from narrative interpretation"
+    ]
+  }
+}
