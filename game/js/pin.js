@@ -45,7 +45,7 @@ const physPinMaterial = Physijs.createMaterial(pinMaterial, 0.4, 0.2);
 function drawPin(x, y) {
     let pin = new Physijs.ConvexMesh(pinGeometry, physPinMaterial, 2.0);
     pin.position.set(x, y, 1.1); 
-    pin.setDamping(0.1, 0.6);
+    pin.setDamping(0.3, 0.6);
     pin.castShadow = true;
     pin.receiveShadow = true;
     addMeshToScene(pin);
