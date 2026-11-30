@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Chirp",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string" },
+    "place": { "type": "string" },
+    "sensor": { "type": "string" },
+    "chirpChip": { "type": "string" },
+    "chirp": { "type": "string" },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "visitor": {
+      "enum": ["user", "bot", "unknown"]
+    },
+    "environment": {
+      "enum": ["work", "staging", "live", "unknown"]
+    },
+    "expression": { "type": "string" },
+    "evidence": { "type": "object" },
+    "confidence": {
+      "enum": ["direct", "inferred", "unknown"]
+    }
+  },
+  "required": [
+    "id",
+    "place",
+    "sensor",
+    "chirpChip",
+    "chirp",
+    "timestamp",
+    "expression"
+  ]
+}

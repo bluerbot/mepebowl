@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PresenceSensor",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "description": { "type": "string" },
+    "place": { "type": "string" },
+    "chirpChip": { "type": "string" },
+    "manifestation": { "type": "object" }
+  },
+  "required": [
+    "id",
+    "name",
+    "place",
+    "chirpChip"
+  ]
+}

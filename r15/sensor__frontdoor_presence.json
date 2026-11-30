@@ -1,0 +1,19 @@
+{
+  "id": "sensor.world.frontdoor.presence",
+  "name": "FrontDoor PresenceSensor",
+  "description": "Detects evidence of presence at FrontDoor.",
+  "place": "world.frontdoor",
+  "chirpChip": "chirpchip.world.frontdoor.presence",
+  "manifestation": {
+    "source": "nginx.access",
+    "method": "GET",
+    "route": "/r15/",
+    "acceptedStatuses": [200, 304],
+    "environment": "unknown",
+    "limitations": [
+      "Shared access log does not identify requested hostname.",
+      "HTTP requests provide evidence of arrival, not proof of human presence.",
+      "Cached visits may not produce a request."
+    ]
+  }
+}

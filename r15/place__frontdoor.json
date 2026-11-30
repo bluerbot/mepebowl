@@ -19,6 +19,12 @@
       "type": "contains",
       "target": "world.credits",
       "status": "declared"
+    },
+    {
+      "type": "hasSensor",
+      "target": "sensor.world.frontdoor.presence",
+      "status": "declared",
+      "description": "Situated PresenceSensor at FrontDoor."
     }
   ],
   "establishState": {
