@@ -62,7 +62,7 @@ async function countGameEntries() {
     Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11
   };
 
-  const pattern = /^\S+ \S+ \S+ \[(\d{2})\/([A-Za-z]{3})\/(\d{4}):(\d{2}):(\d{2}):(\d{2}) ([+-])(\d{2})(\d{2})\] "GET \/game\/html\/init\.html(?:\?[^\s"]*)? HTTP\/[^"]+" (200|304)\b/;
+  const pattern = /^\S+ \S+ \S+ \[(\d{2})\/([A-Za-z]{3})\/(\d{4}):(\d{2}):(\d{2}):(\d{2}) ([+-])(\d{2})(\d{2})\] "GET \/r15\/(?:\?[^\s"]*)? HTTP\/[^"]+" (200|304)\b/;
 
   let count = 0;
 
