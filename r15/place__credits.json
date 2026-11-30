@@ -1,0 +1,32 @@
+{
+  "id": "world.credits",
+  "name": "FrontDoor Credits Dialog",
+  "description": "Situated dialog acknowledging contributors.",
+  "context": {
+    "realm": "Lane22 Bowling Alley Ecology",
+    "manifestation": {
+      "source": "r15/credits.mjs",
+      "host": "r15/index.html"
+    }
+  },
+  "relationships": [
+    {
+      "type": "within",
+      "target": "world.frontdoor",
+      "status": "declared"
+    },
+    {
+      "type": "traversesTo",
+      "target": "world.office.entrance",
+      "status": "observed",
+      "description": "Office link Prop; kiosk/keycode explanation is proposed, not implemented."
+    }
+  ],
+  "establishState": {
+    "description": "Establish observable state without changing the Place.",
+    "observations": [
+      "Observe Credits dialog and Office link",
+      "Confirm link destination without assuming admission"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "builder.worldsphere0",
+  "name": "worldsphere0",
+  "description": "Hard World hosting Place.",
+  "context": {
+    "realm": "Lane22 Bowling Alley Builder Ecology",
+    "manifestation": {
+      "host": "worldsphere0"
+    }
+  },
+  "relationships": [
+    {
+      "type": "contains",
+      "target": "builder.worldsphere0.work",
+      "status": "declared"
+    }
+  ],
+  "establishState": {
+    "description": "Establish observable state without changing the Place.",
+    "observations": [
+      "Establish host identity and available workspaces"
+    ]
+  }
+}

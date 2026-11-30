@@ -1,0 +1,38 @@
+{
+  "id": "world.office.entrance",
+  "name": "Office Entrance",
+  "description": "Arrival Place for Office access.",
+  "context": {
+    "realm": "Lane22 Bowling Alley Ecology",
+    "manifestation": {
+      "source": "office/index.html",
+      "note": "Currently shares manifestation with Hello."
+    }
+  },
+  "relationships": [
+    {
+      "type": "within",
+      "target": "world.office",
+      "status": "declared"
+    },
+    {
+      "type": "traversesTo",
+      "target": "world.office.hello",
+      "status": "proposed",
+      "description": "Separate traversal not yet implemented"
+    },
+    {
+      "type": "traversesTo",
+      "target": "world.frontdoor",
+      "status": "observed",
+      "description": "BACK link"
+    }
+  ],
+  "establishState": {
+    "description": "Establish observable state without changing the Place.",
+    "observations": [
+      "Confirm arrival and available access affordances",
+      "Determine whether Hello is directly accessible"
+    ]
+  }
+}

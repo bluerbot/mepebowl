@@ -1,0 +1,35 @@
+{
+  "id": "world.office",
+  "name": "Office",
+  "description": "Office complex containing independently recognizable Places.",
+  "context": {
+    "realm": "Lane22 Bowling Alley Ecology",
+    "manifestation": {
+      "source": "office/index.html"
+    }
+  },
+  "relationships": [
+    {
+      "type": "contains",
+      "target": "world.office.entrance",
+      "status": "declared"
+    },
+    {
+      "type": "contains",
+      "target": "world.office.hello",
+      "status": "declared"
+    },
+    {
+      "type": "contains",
+      "target": "world.office.monitor",
+      "status": "proposed"
+    }
+  ],
+  "establishState": {
+    "description": "Establish observable state without changing the Place.",
+    "observations": [
+      "Observe accessible subordinate Places and Props",
+      "Observe current participants and admission conditions where available"
+    ]
+  }
+}

@@ -3,6 +3,7 @@
 const http = require('node:http');
 const fs = require('node:fs/promises');
 const crypto = require('node:crypto');
+const { recent: recentChirps } = require('../chirps/stream');
 
 const PORT = 3302;
 const HOST = '127.0.0.1';
@@ -180,6 +181,23 @@ button {
   padding: 9px 13px;
   font-size: 14px;
 }
+.chirp-list {
+  display: grid;
+  gap: 9px;
+  margin-top: 14px;
+}
+.chirp-item {
+  background: #111a1c;
+  border-radius: 8px;
+  padding: 11px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.chirp-meta {
+  color: #aabbb5;
+  font-size: 12px;
+  margin-top: 4px;
+}
 </style>
 </head>
 <body>
@@ -203,6 +221,19 @@ button {
       <span class="dot"></span><span>ONLINE</span>
     </div>
     <div id="checked" class="detail">Waiting for first update...</div>
+  </section>
+
+  <section class="panel">
+    <div class="activity-head">
+      <div class="label">ChirpStream</div>
+      <span id="chirpCount" class="chirp-meta">Loading</span>
+    </div>
+    <div id="chirps" class="chirp-list">
+      <div class="empty">Waiting for sensory evidence...</div>
+    </div>
+    <div class="detail">
+      Shared sensory source · Environment unknown
+    </div>
   </section>
 
   <section class="panel">
@@ -304,6 +335,49 @@ async function updateLogs() {
   }
 }
 
+async function updateChirps() {
+  const box = document.getElementById('chirps');
+  const count = document.getElementById('chirpCount');
+
+  try {
+    const data = await getJSON('./chirps');
+    const chirps = data.chirps || [];
+
+    box.replaceChildren();
+    count.textContent = chirps.length + ' chirps';
+
+    if (!chirps.length) {
+      const empty = document.createElement('div');
+      empty.className = 'empty';
+      empty.textContent = 'No recent chirps detected.';
+      box.appendChild(empty);
+      return;
+    }
+
+    chirps.forEach(function(chirp) {
+      const item = document.createElement('div');
+      item.className = 'chirp-item';
+
+      const expression = document.createElement('div');
+      expression.textContent = chirp.expression;
+
+      const meta = document.createElement('div');
+      meta.className = 'chirp-meta';
+      meta.textContent =
+        new Date(chirp.timestamp).toISOString() +
+        ' · ' + chirp.visitor;
+
+      item.append(expression, meta);
+      box.appendChild(item);
+    });
+
+  } catch (error) {
+    box.textContent =
+      'ChirpStream unavailable: ' + error.message;
+    count.textContent = 'Error';
+  }
+}
+
 async function updateEntryCount() {
   try {
     const data = await getJSON('./entry-count');
@@ -320,6 +394,7 @@ async function refresh() {
     updateStatus(),
     updateMonitor(),
     updateLogs(),
+    updateChirps(),
     updateEntryCount()
   ]);
 }
@@ -385,6 +460,22 @@ const server = http.createServer(async (req, res) => {
       return json(res, 500, { error: 'Log unavailable' });
     } finally {
       await file?.close().catch(() => {});
+    }
+  }
+
+  if (path === '/chirps') {
+    try {
+      const chirps = await recentChirps(LOG, 10);
+
+      return json(res, 200, {
+        source: 'nginx.access',
+        environment: 'unknown',
+        chirps
+      });
+    } catch {
+      return json(res, 500, {
+        error: 'ChirpStream unavailable'
+      });
     }
   }
 

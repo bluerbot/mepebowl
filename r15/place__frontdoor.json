@@ -1,0 +1,37 @@
+{
+  "id": "world.frontdoor",
+  "name": "FrontDoor",
+  "description": "Entrance to the bowling alley ecology.",
+  "context": {
+    "realm": "Lane22 Bowling Alley Ecology",
+    "manifestation": {
+      "source": "r15/index.html",
+      "route": "/r15/"
+    }
+  },
+  "relationships": [
+    {
+      "type": "traversesTo",
+      "target": "world.approach",
+      "status": "observed"
+    },
+    {
+      "type": "contains",
+      "target": "world.credits",
+      "status": "declared"
+    },
+    {
+      "type": "hasSensor",
+      "target": "sensor.world.frontdoor.presence",
+      "status": "declared",
+      "description": "Situated PresenceSensor at FrontDoor."
+    }
+  ],
+  "establishState": {
+    "description": "Establish observable state without changing the Place.",
+    "observations": [
+      "Confirm FrontDoor arrival",
+      "Observe available entrance and Credits affordances"
+    ]
+  }
+}

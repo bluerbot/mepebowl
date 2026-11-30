@@ -1,0 +1,11 @@
+{
+  "id": "chirpchip.world.frontdoor.presence",
+  "name": "FrontDoor Presence ChirpChip",
+  "description": "Expresses detected FrontDoor presence activity.",
+  "sensor": "sensor.world.frontdoor.presence",
+  "expressions": {
+    "user.arrival": "A likely user has arrived at FrontDoor.",
+    "bot.visit": "A likely bot has visited FrontDoor.",
+    "unknown.arrival": "Arrival activity detected at FrontDoor."
+  }
+}
