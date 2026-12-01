@@ -1,6 +1,7 @@
 
 import { SceneHost } from './scene/SceneHost.mjs';
 import * as THREE from 'three';
+import { fetchMepeModel, mepeModelDirectory } from './mepe-model.mjs';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import {
   credentialMarkers,
@@ -135,51 +136,48 @@ function scheduleMarkerPlacement() {
   }, 300);
 }
 
-function loadMepe() {
+async function loadMepe() {
   const loader = new GLTFLoader();
 
-  loader.load(
-    '/game/models/mepe-bowling.glb',
-    (gltf) => {
-      mepe = gltf.scene;
+  try {
+    const bytes = await fetchMepeModel();
+    const gltf = await loader.parseAsync(bytes, mepeModelDirectory);
+    mepe = gltf.scene;
 
-      const bounds = new THREE.Box3().setFromObject(mepe);
-      const center = new THREE.Vector3();
-      const size = new THREE.Vector3();
+    const bounds = new THREE.Box3().setFromObject(mepe);
+    const center = new THREE.Vector3();
+    const size = new THREE.Vector3();
 
-      bounds.getCenter(center);
-      bounds.getSize(size);
+    bounds.getCenter(center);
+    bounds.getSize(size);
 
-      const scale = 0.9 / Math.max(size.x, size.y, size.z);
+    const scale = 0.9 / Math.max(size.x, size.y, size.z);
 
-      mepe.scale.setScalar(scale);
-      mepe.position.sub(center.multiplyScalar(scale));
+    mepe.scale.setScalar(scale);
+    mepe.position.sub(center.multiplyScalar(scale));
 
-      // Current experimental orientation — preserve.
-      mepe.rotation.z = Math.PI / 3.5;
-      mepe.rotation.y = Math.PI / 3.5;
-      mepe.rotation.x = Math.PI / 2.8;
+    // Current experimental orientation — preserve.
+    mepe.rotation.z = Math.PI / 3.5;
+    mepe.rotation.y = Math.PI / 3.5;
+    mepe.rotation.x = Math.PI / 2.8;
 
-      mepe.position.z = 0.55;
+    mepe.position.z = 0.55;
 
-      mepe.traverse((child) => {
-        if (child.isMesh) {
-          child.castShadow = true;
-          child.receiveShadow = true;
-        }
-      });
+    mepe.traverse((child) => {
+      if (child.isMesh) {
+        child.castShadow = true;
+        child.receiveShadow = true;
+      }
+    });
 
-      sceneHost.scene.add(mepe);
+    sceneHost.scene.add(mepe);
 
-      // Markers share Mepe's encounter plane.
-      createMarkers(size, scale);
-      restoreMarkers();
-    },
-    undefined,
-    (error) => {
-      console.error('Mepe model failed to load:', error);
-    }
-  );
+    // Markers share Mepe's encounter plane.
+    createMarkers(size, scale);
+    restoreMarkers();
+  } catch (error) {
+    console.error('Mepe model failed to load:', error);
+  }
 }
 
 function pointerToLaneX(event) {

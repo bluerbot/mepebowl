@@ -273,6 +273,13 @@
   }
   </script>
   <script type="module" src="./frontdoor-sign.mjs"></script>
+  <script type="module">
+    import { fetchMepeModel } from './mepe-model.mjs';
+
+    fetchMepeModel('low').catch(() => {
+      // Markers retries if the background download fails.
+    });
+  </script>
 
 </body>
 </html>
